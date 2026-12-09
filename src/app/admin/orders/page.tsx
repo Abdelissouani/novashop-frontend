@@ -9,10 +9,6 @@ import { ApiError, api } from "@/lib/api";
 import { STATUS_ACTIONS, STATUS_LABELS, formatDateTime, formatPrice } from "@/lib/format";
 import type { OrderStatus, OrderSummary, PageResponse } from "@/lib/types";
 
-/**
- * Back-office : liste des commandes et changement de statut.
- * Les boutons affichés viennent de "nextStatuses" renvoyé par le backend : la règle reste côté serveur.
- */
 export default function AdminOrdersPage() {
   const notify = useToast();
   const [page, setPage] = useState(0);

@@ -3,11 +3,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { CartItem, Product } from "@/lib/types";
 
-/**
- * Panier côté navigateur (React Context + localStorage).
- * Le backend reste la source de vérité : les prix, les remises et le stock sont recalculés et vérifiés
- * par l'API au moment du devis et de la commande.
- */
 interface CartContextValue {
   items: CartItem[];
   totalItems: number;
@@ -24,7 +19,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [loaded, setLoaded] = useState(false);
 
-  // Lecture du panier sauvegardé au premier affichage.
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture unique de localStorage au montage
@@ -32,7 +26,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setLoaded(true);
   }, []);
 
-  // Sauvegarde à chaque modification.
   useEffect(() => {
     if (loaded) localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items, loaded]);

@@ -25,19 +25,16 @@ export default function CatalogPage() {
   const [promotions, setPromotions] = useState<Promotion[]>([]);
   const [error, setError] = useState<string | null>(null);
 
-  // Catégories et codes promo : chargés une seule fois.
   useEffect(() => {
     api.categories().then(setCategories).catch(() => setCategories([]));
     api.promotions().then(setPromotions).catch(() => setPromotions([]));
   }, []);
 
-  // On attend 300 ms après la dernière frappe avant de lancer la recherche (une requête, pas une par touche).
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search.trim()), 300);
     return () => clearTimeout(timer);
   }, [search]);
 
-  // Recharge les produits quand un filtre change. "ignore" évite qu'une vieille réponse écrase la nouvelle.
   useEffect(() => {
     let ignore = false;
     api.searchProducts({ search: debouncedSearch, category, sort, page })

@@ -1,21 +1,17 @@
 # syntax=docker/dockerfile:1
-# ---------- Dépendances ----------
 FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# ---------- Build ----------
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# URL du backend, figée au build dans les "rewrites" de next.config.ts
 ARG BACKEND_URL=http://backend:8080
 ENV BACKEND_URL=$BACKEND_URL NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-# ---------- Exécution : sortie "standalone" (serveur Node minimal, sans node_modules complet) ----------
 FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0

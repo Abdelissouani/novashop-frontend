@@ -1,5 +1,3 @@
-// Types TypeScript qui reflètent exactement les DTO renvoyés par le backend Spring.
-
 export type Category = "ELECTRONICS" | "COMPUTERS" | "HOME" | "SPORTS" | "BOOKS" | "FASHION";
 export type OrderStatus = "PENDING" | "CONFIRMED" | "SHIPPED" | "DELIVERED" | "CANCELLED";
 
@@ -34,7 +32,6 @@ export interface Promotion {
   minimumAmount: number;
 }
 
-/** Une ligne du panier, gardée dans le navigateur (localStorage). */
 export interface CartItem {
   productId: number;
   name: string;
@@ -91,7 +88,6 @@ export interface NewOrder {
   promoCode: string | null;
 }
 
-/** Format d'erreur du backend (Problem Details, RFC 9457). */
 export interface ProblemDetail {
   status: number;
   detail?: string;

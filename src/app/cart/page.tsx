@@ -28,7 +28,6 @@ export default function CartPage() {
   const orderItems = items.map((item) => ({ productId: item.productId, quantity: item.quantity }));
   const itemsKey = JSON.stringify(orderItems);
 
-  // Les totaux sont toujours calculés par le backend (POST /api/orders/quote).
   useEffect(() => {
     if (itemsKey === "[]") return;
     let ignore = false;
@@ -36,7 +35,7 @@ export default function CartPage() {
       .then((result) => { if (!ignore) setQuote(result); })
       .catch((error: unknown) => {
         if (ignore) return;
-        // Le code promo ne s'applique pas (ou plus) : on le retire et on explique pourquoi.
+
         if (appliedCode) {
           setPromoError(error instanceof ApiError ? error.message : "Code promo refusé");
           setAppliedCode(null);

@@ -2,7 +2,6 @@ import type {
   CategoryOption, NewOrder, Order, OrderStatus, OrderSummary, PageResponse, ProblemDetail, Product, Promotion, Quote,
 } from "./types";
 
-/** Erreur renvoyée par l'API : message lisible + erreurs par champ (formulaire). */
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -14,9 +13,6 @@ export class ApiError extends Error {
   }
 }
 
-/**
- * Toutes les requêtes passent par /api/... : Next.js les relaie vers le backend (voir next.config.ts).
- */
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`/api${path}`, {
     ...init,
